@@ -26,6 +26,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 71px;
+}
+
+#top,
+section[id] {
+  scroll-margin-top: 71px;
 }
 
 body {
