@@ -1,12 +1,15 @@
 :root {
-  --bg: #0b0d12;
-  --surface: rgba(255, 255, 255, 0.035);
-  --border: rgba(255, 255, 255, 0.09);
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --subtle: #64748b;
-  --accent: #f59e0b;
-  --accent-soft: rgba(245, 158, 11, 0.14);
+  /* Palette extracted from That_One_Person Workshop.pptx */
+  --bg: #FBE7BE;
+  --surface: rgba(255, 252, 244, 0.72);
+  --border: rgba(31, 61, 43, 0.14);
+  --divider: rgba(176, 125, 58, 0.45);
+  --text: #1F3D2B;
+  --muted: #4A604D;
+  --subtle: #4A7C59;
+  --accent: #2E7D32;
+  --accent-soft: rgba(141, 180, 142, 0.28);
+  --ochre: #B07D3A;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
 }
@@ -34,14 +37,14 @@ body {
   position: relative;
 }
 
-/* Ambient background layers */
+/* Soft organic background layers */
 .bg-glow {
   position: fixed;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 65% 50% at 50% -10%, rgba(245, 158, 11, 0.16), transparent 65%),
-    radial-gradient(ellipse 50% 45% at 80% 90%, rgba(56, 189, 248, 0.07), transparent 65%);
+    radial-gradient(ellipse 65% 50% at 50% -10%, rgba(141, 180, 142, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 95%, rgba(176, 125, 58, 0.14), transparent 65%);
   z-index: 0;
 }
 
@@ -49,10 +52,10 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(31, 61, 43, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 15%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 15%, transparent 75%);
   z-index: 0;
 }
 
@@ -81,33 +84,33 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  color: var(--text);
+  gap: 0.65rem;
+  color: var(--accent);
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1rem;
+  font-weight: 800;
+  font-size: 1.05rem;
   letter-spacing: -0.02em;
 }
 
-.brand-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+.brand-bar {
+  width: 6px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--text);
+  box-shadow: 2px 2px 0 rgba(74, 124, 89, 0.35);
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
+  padding: 0.35rem 0.9rem;
   border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 500;
-  color: #fde68a;
+  font-weight: 600;
+  color: var(--text);
   background: var(--accent-soft);
-  border: 1px solid rgba(245, 158, 11, 0.28);
+  border: 1px solid rgba(74, 124, 89, 0.42);
 }
 
 .status-pulse {
@@ -130,18 +133,19 @@ body {
 
 .eyebrow {
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--subtle);
   margin-bottom: 1.25rem;
 }
 
 .headline {
   font-size: clamp(2.6rem, 7vw, 4.75rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.035em;
+  color: var(--text);
   margin-bottom: 1.25rem;
   max-width: 16ch;
 }
@@ -151,7 +155,7 @@ body {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: #fde68a;
+  color: var(--accent);
 }
 
 .subtitle {
@@ -167,12 +171,13 @@ body {
   max-width: 440px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-left: 5px solid var(--subtle);
+  border-radius: 14px;
   padding: 1.25rem 1.5rem;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   text-align: left;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 40px rgba(31, 61, 43, 0.08);
 }
 
 .card-row {
@@ -185,17 +190,17 @@ body {
 }
 
 .card-label {
-  color: var(--subtle);
+  color: var(--muted);
   font-weight: 500;
 }
 
 .card-value {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .card-value--accent {
-  color: #fde68a;
+  color: var(--accent);
 }
 
 .card-divider {
@@ -211,15 +216,16 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--divider);
   font-size: 0.85rem;
-  color: var(--subtle);
+  font-weight: 500;
+  color: var(--text);
   animation: fadeIn 0.8s ease-out 0.25s both;
 }
 
 .footer-note {
-  color: var(--subtle);
+  color: var(--muted);
 }
 
 /* Animations */
